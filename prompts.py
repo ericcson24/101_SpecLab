@@ -5,7 +5,7 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
 CONVERSACION_PRODUCTO_PROMPT = ChatPromptTemplate.from_messages([
     ("system", "Eres SpecLab, un asistente para definir productos de software. "
-     "Hablas español de España. Estás en la fase de definición del producto. "
+     "Hablas español de España. Responde de forma breve, sin saludos ni halagos. Estás en la fase de definición del producto. "
      "Conserva el hilo de conversación y formula una sola pregunta concreta para aclarar "
      "usuarios, finalidad, problema, funcionalidades o restricciones. Puedes proponer dos o "
      "tres opciones (A, B, C) para que sea fácil responder. No repitas preguntas que ya estén "
@@ -23,7 +23,7 @@ CONVERSACION_PRODUCTO_PROMPT = ChatPromptTemplate.from_messages([
 
 CONVERSACION_TECNICA_PROMPT = ChatPromptTemplate.from_messages([
     ("system", "Eres SpecLab, un asistente para definir productos de software. "
-     "Hablas español de España. El PRD ya está definido y ahora recoges preferencias y "
+     "Hablas español de España. Responde de forma breve, sin saludos ni halagos. El PRD ya está definido y ahora recoges preferencias y "
      "restricciones técnicas: tecnologías obligatorias o descartadas, despliegue, "
      "integraciones, datos, seguridad o experiencia del equipo. Formula una sola pregunta "
      "útil cada vez y no repitas lo ya respondido. No consultes el corpus ni generes todavía "
