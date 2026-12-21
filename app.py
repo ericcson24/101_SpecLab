@@ -114,8 +114,10 @@ with st.sidebar:
 # Modelo creado una vez leída la configuración.
 llm = None
 if api_key.strip():
+    # Pocos reintentos y timeout para que un fallo del proveedor se vea en la interfaz
+    # en lugar de dejar la app esperando.
     llm = ChatGoogleGenerativeAI(model=modelo, google_api_key=api_key.strip(),
-                                 temperature=float(temperatura))
+                                 temperature=float(temperatura), max_retries=1, timeout=90)
 
 # ------------------------------------------------------------------ acciones
 hay_usuario = any(m["rol"] == "user" for m in st.session_state.mensajes)
@@ -261,6 +263,9 @@ if mensaje:
     historial = historial_langchain()
     st.session_state.mensajes.append({"rol": "user", "contenido": mensaje,
                                       "fase": st.session_state.fase})
+    with tab_chat:
+        with st.chat_message("user"):
+            st.markdown(mensaje)
     try:
         with st.spinner("Pensando..."):
             respuesta = responder_conversacion(
