@@ -12,7 +12,7 @@ que convierte una idea vaga de aplicación en dos documentos:
 
 Partimos de la plantilla del profesor (`RicardoMoya/101_SpecLab_template`): se han mantenido los módulos, los prompts base, el corpus y la configuración, y se han completado los `TODO`.
 
-- **App desplegada:** _(enlace de Streamlit Community Cloud)_
+- **App desplegada:** https://speclab-erickowalski.streamlit.app
 - **Vídeo:** _(enlace al vídeo)_
 
 ## Cómo ejecutarlo
@@ -55,7 +55,7 @@ Si no existe la base documental, la app lo indica y ofrece el botón **«Indexar
 | `rag.py` | Recuperación de documentos y procedencia desde ChromaDB. |
 | `exportadores.py` | Conversión determinista a Markdown y CSV (sin LLM). |
 | `corpus/` | 46 fichas técnicas del profesor (10 áreas). |
-| `ejemplos/` | Salidas reales generadas con la app (PRD, documento técnico y CSV). |
+| `ejemplos/` | Salidas reales generadas con la app desplegada (conversación, PRD, documento técnico y CSV). |
 
 ## Flujo del asistente
 
