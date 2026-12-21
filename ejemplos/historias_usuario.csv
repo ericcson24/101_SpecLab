@@ -1,0 +1,43 @@
+Summary,Issue Type,Description,Labels,Story ID,Use Case
+HU-01. Reserva con pago online,Story,"Como jugador, quiero seleccionar una pista y pagar online en el momento, para asegurar mi reserva de 90 minutos.
+
+Caso de uso: CU-01
+
+Criterios de aceptación:
+- El usuario puede ver las franjas de 90 minutos disponibles.
+- Se muestra el precio diferenciado si es hora punta.
+- El pago se procesa correctamente de forma online para confirmar la reserva.",speclab,HU-01,CU-01
+HU-02. Cancelación anticipada,Story,"Como jugador, quiero cancelar mi reserva hasta 24 horas antes, para liberar la pista y evitar perder mi dinero.
+
+Caso de uso: CU-02
+
+Criterios de aceptación:
+- El botón de cancelación está disponible si faltan más de 24 horas para la reserva.
+- El sistema impide cancelar si faltan menos de 24 horas.",speclab,HU-02,CU-02
+HU-03. Aviso de recordatorio,Story,"Como jugador, quiero recibir un recordatorio de mi reserva, para no olvidar acudir al club.
+
+Caso de uso: CU-03
+
+Criterios de aceptación:
+- El sistema envía una notificación o aviso previo al partido de forma automática.",speclab,HU-03,CU-03
+HU-04. Historial de reservas,Story,"Como jugador, quiero consultar mi historial de reservas, para llevar un control de los partidos jugados y próximos.
+
+Caso de uso: CU-04
+
+Criterios de aceptación:
+- El usuario accede a una sección de historial en su perfil.
+- Se listan las reservas diferenciando entre pasadas y futuras.",speclab,HU-04,CU-04
+HU-05. Configuración de horarios y precios,Story,"Como administrador, quiero configurar las pistas, franjas de 90 minutos y precios en hora punta, para gestionar correctamente la oferta del club.
+
+Caso de uso: CU-05
+
+Criterios de aceptación:
+- El administrador puede definir qué tramos horarios corresponden a la hora punta con su precio asociado.
+- Las franjas se muestran correctamente en el calendario de reservas.",speclab,HU-05,CU-05
+HU-06. Bloqueo por mantenimiento,Story,"Como administrador, quiero bloquear una pista por mantenimiento, para evitar que los jugadores reserven cuando no esté disponible.
+
+Caso de uso: CU-06
+
+Criterios de aceptación:
+- El administrador puede seleccionar una pista y un rango de fechas u horas para bloquearla.
+- La pista bloqueada aparece como no disponible en el calendario de reservas de los jugadores.",speclab,HU-06,CU-06
