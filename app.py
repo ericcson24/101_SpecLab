@@ -117,7 +117,7 @@ if api_key.strip():
     # Pocos reintentos y timeout para que un fallo del proveedor se vea en la interfaz
     # en lugar de dejar la app esperando.
     llm = ChatGoogleGenerativeAI(model=modelo, google_api_key=api_key.strip(),
-                                 temperature=float(temperatura), max_retries=1, timeout=90)
+                                 temperature=float(temperatura), max_retries=3, timeout=90)
 
 # ------------------------------------------------------------------ acciones
 hay_usuario = any(m["rol"] == "user" for m in st.session_state.mensajes)

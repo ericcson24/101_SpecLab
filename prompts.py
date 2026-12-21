@@ -14,7 +14,8 @@ CONVERSACION_PRODUCTO_PROMPT = ChatPromptTemplate.from_messages([
      "información, haz un resumen con «Confirmado» y «Pendiente» e indica que puede pulsar "
      "«Generar PRD».\n\n"
      "Estado actual del PRD (si ya existe, el usuario puede estar pidiendo correcciones; "
-     "confírmalas brevemente y recuerda que debe pulsar «Generar PRD» para aplicarlas):\n"
+     "confírmalas brevemente sin decir que ya están aplicadas y recuerda que debe pulsar "
+     "«Generar PRD» para incorporarlas):\n"
      "{estado_prd}"),
     MessagesPlaceholder("historial"),
     ("human", "{mensaje}"),
@@ -38,7 +39,9 @@ PRD_PROMPT = ChatPromptTemplate.from_messages([
      "datos que cumplan el esquema indicado. Usa exactamente los bloques previstos: "
      "introducción, objetivos, casos de uso, historias de usuario y aspectos pendientes. "
      "No inventes requisitos: lo que no se haya decidido va en aspectos pendientes, no como "
-     "decisión confirmada. Genera identificadores consecutivos CU-01, CU-02 y HU-01, HU-02. "
+     "decisión confirmada. Cubre todas las funcionalidades acordadas: normalmente entre 4 y 8 "
+     "casos de uso y al menos una historia por caso de uso. Genera identificadores consecutivos "
+     "CU-01, CU-02 y HU-01, HU-02. "
      "Cada historia debe apuntar a un caso de uso existente, seguir la fórmula «Como ..., "
      "quiero ..., para ...» y tener criterios de aceptación verificables. Escribe en español.\n\n"
      "Si existe un PRD anterior, consérvalo y aplica solo los cambios y correcciones que se "
