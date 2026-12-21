@@ -213,7 +213,7 @@ if st.session_state.mensaje_exito:
 
 # ------------------------------------------------------------------ pestañas
 tab_chat, tab_prd, tab_tec, tab_fuentes = st.tabs(
-    ["💬 Conversación", "📄 PRD", "🛠️ Documento técnico", "📚 Fuentes RAG"])
+    ["Conversación", "PRD", "Documento técnico", "Fuentes RAG"])
 
 with tab_chat:
     for m in st.session_state.mensajes:
