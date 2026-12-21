@@ -94,7 +94,8 @@ with st.sidebar:
         st.success(f"ChromaDB: {n_docs} documentos indexados")
     else:
         st.warning("No hay base documental. Indexa el corpus antes de generar el documento técnico.")
-    if st.button("Indexar corpus", icon=":material/database:", disabled=not api_key.strip()):
+    # Solo se puede indexar si no hay base, para que nadie borre la colección desde la app desplegada
+    if not n_docs and st.button("Indexar corpus", icon=":material/database:", disabled=not api_key.strip()):
         from indexador import indexar
         try:
             with st.spinner("Indexando los Markdown del corpus..."):
