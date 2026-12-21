@@ -77,8 +77,13 @@ with st.sidebar:
         clave_entorno = st.secrets.get("GOOGLE_API_KEY", clave_entorno)
     except Exception:
         pass  # no hay secrets.toml
-    api_key = st.text_input("API key de Google (Gemini)", type="password", value=clave_entorno,
-                            help="Se usa solo en esta sesión. No se guarda en el repositorio.")
+    if clave_entorno:
+        # La clave del servidor no se manda al navegador
+        api_key = clave_entorno
+        st.caption("API key configurada en el servidor")
+    else:
+        api_key = st.text_input("API key de Google (Gemini)", type="password",
+                                help="Se usa solo en esta sesión. No se guarda en el repositorio.")
     modelo = st.selectbox("Modelo", MODELOS)
     temperatura = st.slider("Temperatura", 0.0, 1.0, TEMPERATURE, 0.1)
 
