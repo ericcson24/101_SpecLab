@@ -36,7 +36,7 @@ streamlit run app.py
 
 La API key **no está en el repositorio**. Se puede introducir de tres formas:
 
-1. En la barra lateral de la app (campo de contraseña, solo vive en la sesión).
+1. En la barra lateral de la app (campo de contraseña, solo vive en la sesión). Este campo solo aparece si no hay una clave configurada en el servidor.
 2. Como variable de entorno `GOOGLE_API_KEY`.
 3. En `.streamlit/secrets.toml` (`GOOGLE_API_KEY = "..."`) o en los *Secrets* de Streamlit Community Cloud. Este fichero está en `.gitignore`.
 
