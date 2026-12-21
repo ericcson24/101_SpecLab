@@ -1,5 +1,6 @@
 """Carga cada Markdown con Unstructured y lo indexa como un documento en ChromaDB."""
 import os
+import time
 from getpass import getpass
 
 os.environ.setdefault("UNSTRUCTURED_DISABLE_NOTICE", "1")
@@ -61,7 +62,18 @@ def indexar(api_key: str | None = None, verbose: bool = True) -> int:
                          persist_directory=str(CHROMA_DB_PATH))
     for inicio in range(0, len(documentos), BATCH_SIZE):
         lote = documentos[inicio:inicio + BATCH_SIZE]
-        vectorstore.add_documents(lote, ids=[d.metadata["source"] for d in lote])
+        # La capa gratuita de Gemini limita los tokens de embeddings por minuto:
+        # si salta el límite (429) esperamos y reintentamos el mismo lote.
+        for intento in range(6):
+            try:
+                vectorstore.add_documents(lote, ids=[d.metadata["source"] for d in lote])
+                break
+            except Exception as e:
+                if "429" not in str(e) and "RESOURCE_EXHAUSTED" not in str(e) or intento == 5:
+                    raise
+                if verbose:
+                    print("Límite de la API alcanzado, esperando 60 s...")
+                time.sleep(60)
         if verbose:
             print(f"Indexados {inicio + len(lote)}/{len(documentos)}")
 

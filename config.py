@@ -8,4 +8,4 @@ EMBEDDING_MODEL = "gemini-embedding-001"
 MODELOS = ["gemini-flash-latest", "gemini-pro-latest"]
 TEMPERATURE = 0.2
 SEARCH_K = 3
-BATCH_SIZE = 16
+BATCH_SIZE = 8

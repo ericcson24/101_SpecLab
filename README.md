@@ -95,7 +95,7 @@ Solo al pulsar **«Generar documento técnico»**. La conversación y el PRD no 
 
 ### Indexación
 
-Como indica la plantilla, cada Markdown se indexa como **un documento completo, sin fragmentación**: `UnstructuredMarkdownLoader(mode="single")`, embeddings `gemini-embedding-001` y colección `speclab` en ChromaDB, en lotes de 16. En los metadatos se guarda la procedencia (`source`, `area`, `title`) y el id del documento es su ruta, de forma que la fuente se puede identificar siempre.
+Como indica la plantilla, cada Markdown se indexa como **un documento completo, sin fragmentación**: `UnstructuredMarkdownLoader(mode="single")`, embeddings `gemini-embedding-001` y colección `speclab` en ChromaDB, en lotes de 8 (si la capa gratuita devuelve 429 se espera un minuto y se reintenta el lote). En los metadatos se guarda la procedencia (`source`, `area`, `title`) y el id del documento es su ruta, de forma que la fuente se puede identificar siempre.
 
 ## Exportación a Jira (opcional)
 
