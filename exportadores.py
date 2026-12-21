@@ -2,67 +2,76 @@
 import csv
 import io
 
-from esquemas import PRD, DocumentoTecnico
+
+def prd_a_markdown(prd) -> str:
+    texto = "# PRD\n\n"
+    texto += "## 1. Introducción\n\n" + prd.introduccion + "\n\n"
+
+    texto += "## 2. Objetivos de la aplicación\n\n"
+    for objetivo in prd.objetivos:
+        texto += "- " + objetivo + "\n"
+
+    texto += "\n## 3. Casos de uso\n\n"
+    texto += "| Identificador | Nombre | Actor | Descripción |\n"
+    texto += "|---|---|---|---|\n"
+    for caso in prd.casos_uso:
+        descripcion = caso.descripcion.replace("|", "/")
+        texto += f"| {caso.identificador} | {caso.nombre} | {caso.actor} | {descripcion} |\n"
+
+    texto += "\n## 4. Historias de usuario\n\n"
+    for historia in prd.historias_usuario:
+        texto += f"### {historia.identificador}. {historia.titulo}\n\n"
+        texto += f"**Caso de uso asociado:** {historia.caso_uso_asociado}\n\n"
+        texto += historia.enunciado + "\n\n"
+        texto += "**Criterios de aceptación**\n\n"
+        for criterio in historia.criterios_aceptacion:
+            texto += "- " + criterio + "\n"
+        texto += "\n"
+    return texto
 
 
-def _celda(texto: str) -> str:
-    return str(texto).replace("|", "/").replace("\n", " ")
+def documento_tecnico_a_markdown(documento) -> str:
+    texto = "# Documento técnico\n\n"
+    texto += "## 1. Contexto y restricciones\n\n" + documento.contexto_restricciones + "\n\n"
+
+    texto += "## 2. Tecnologías seleccionadas\n\n"
+    for tecnologia in documento.tecnologias:
+        texto += f"### {tecnologia.nombre}\n\n"
+        texto += f"**Estado:** {tecnologia.estado}\n\n"
+        texto += f"**Función:** {tecnologia.funcion}\n\n"
+        texto += f"**Justificación:** {tecnologia.justificacion}\n\n"
+
+    texto += "## 3. Organización e integración de componentes\n\n"
+    texto += documento.organizacion_integracion + "\n\n"
+
+    texto += "## 4. Reglas de desarrollo\n\n"
+    for regla in documento.reglas_desarrollo:
+        texto += "- " + regla + "\n"
+
+    texto += "\n## 5. Fuentes y decisiones pendientes\n\n"
+    if len(documento.fuentes) == 0:
+        texto += "- No se han usado fuentes del corpus.\n"
+    for fuente in documento.fuentes:
+        texto += f"- **{fuente.fuente}:** {fuente.uso}\n"
+
+    texto += "\n**Decisiones pendientes**\n\n"
+    if len(documento.decisiones_pendientes) == 0:
+        texto += "- Ninguna.\n"
+    for decision in documento.decisiones_pendientes:
+        texto += "- " + decision + "\n"
+    return texto
 
 
-def prd_a_markdown(prd: PRD) -> str:
-    lineas = ["# PRD", "", "## 1. Introducción", "", prd.introduccion, "",
-              "## 2. Objetivos de la aplicación", ""]
-    lineas += [f"- {objetivo}" for objetivo in prd.objetivos]
-    lineas += ["", "## 3. Casos de uso", "", "| Identificador | Nombre | Actor | Descripción |",
-               "|---|---|---|---|"]
-    lineas += [f"| {c.identificador} | {_celda(c.nombre)} | {_celda(c.actor)} | {_celda(c.descripcion)} |"
-               for c in prd.casos_uso]
-    lineas += ["", "## 4. Historias de usuario", ""]
-    for h in prd.historias_usuario:
-        lineas += [f"### {h.identificador}. {h.titulo}", "",
-                   f"**Caso de uso asociado:** {h.caso_uso_asociado}.", "", h.enunciado, "",
-                   "**Criterios de aceptación**", ""]
-        lineas += [f"- {criterio}" for criterio in h.criterios_aceptacion]
-        lineas.append("")
-    if prd.aspectos_pendientes:
-        lineas += ["## 5. Aspectos pendientes de definir", ""]
-        lineas += [f"- {p}" for p in prd.aspectos_pendientes]
-        lineas.append("")
-    return "\n".join(lineas)
-
-
-def documento_tecnico_a_markdown(documento: DocumentoTecnico) -> str:
-    lineas = ["# Documento técnico", "", "## 1. Contexto y restricciones", "",
-              documento.contexto_restricciones, "", "## 2. Tecnologías seleccionadas", ""]
-    for t in documento.tecnologias:
-        lineas += [f"### {t.nombre}", "", f"**Estado:** {t.estado}.", "",
-                   f"**Función:** {t.funcion}", "", f"**Justificación:** {t.justificacion}", ""]
-    lineas += ["## 3. Organización e integración de componentes", "",
-               documento.organizacion_integracion, "", "## 4. Reglas de desarrollo", ""]
-    lineas += [f"- {regla}" for regla in documento.reglas_desarrollo]
-    lineas += ["", "## 5. Fuentes y decisiones pendientes", ""]
-    if documento.fuentes:
-        lineas += [f"- **{f.fuente}:** {f.uso}" for f in documento.fuentes]
-    else:
-        lineas.append("- No se han utilizado fuentes del corpus.")
-    lineas += ["", "**Decisiones pendientes**", ""]
-    lineas += [f"- {d}" for d in documento.decisiones_pendientes] or ["- Ninguna."]
-    lineas.append("")
-    return "\n".join(lineas)
-
-
-def historias_a_csv(prd: PRD) -> str:
-    """CSV para el importador de Jira (Summary, Issue Type, Description, Labels).
-
-    Se añaden dos columnas que Jira permite mapear a campos personalizados o ignorar:
-    el identificador de la historia y su caso de uso, para no perder la relación.
-    """
+def historias_a_csv(prd) -> str:
     salida = io.StringIO()
-    escritor = csv.writer(salida, quoting=csv.QUOTE_MINIMAL)
-    escritor.writerow(["Summary", "Issue Type", "Description", "Labels", "Story ID", "Use Case"])
-    for h in prd.historias_usuario:
-        descripcion = (f"{h.enunciado}\n\nCaso de uso: {h.caso_uso_asociado}\n\n"
-                       "Criterios de aceptación:\n" + "\n".join(f"- {c}" for c in h.criterios_aceptacion))
-        escritor.writerow([f"{h.identificador}. {h.titulo}", "Story", descripcion, "speclab",
-                           h.identificador, h.caso_uso_asociado])
+    escritor = csv.writer(salida)
+    escritor.writerow(["Summary", "Issue Type", "Description", "Labels"])
+    for historia in prd.historias_usuario:
+        descripcion = historia.enunciado + "\n\n"
+        descripcion += "Caso de uso: " + historia.caso_uso_asociado + "\n\n"
+        descripcion += "Criterios de aceptación:\n"
+        for criterio in historia.criterios_aceptacion:
+            descripcion += "- " + criterio + "\n"
+        resumen = historia.identificador + ". " + historia.titulo
+        escritor.writerow([resumen, "Story", descripcion, "speclab"])
     return salida.getvalue()
